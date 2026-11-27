@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "CodeCanyon Lead Collector",
+  "version": "1.2.2",
+  "description": "Collect public CodeCanyon comment leads with all-comments and potential-client filters.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://codecanyon.net/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CodeCanyon Lead Collector",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codecanyon.net/item/*/comments*"
+      ],
+      "js": [
+        "collector.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
